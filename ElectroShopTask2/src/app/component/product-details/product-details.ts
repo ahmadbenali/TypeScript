@@ -1,4 +1,4 @@
-import { Component, signal ,  EventEmitter, Input, Output} from '@angular/core';
+import { Component, signal ,  EventEmitter, Input, Output,input} from '@angular/core';
 
 @Component({
   selector: 'app-product-details',
@@ -8,6 +8,8 @@ import { Component, signal ,  EventEmitter, Input, Output} from '@angular/core';
 })
 export class ProductDetails {
  @Input() name = '';
+
+ newName = input(0)
   @Input() description = '';
   @Input() price = 0;
   @Input() isAvailable = true;

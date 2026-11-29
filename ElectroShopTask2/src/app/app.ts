@@ -18,6 +18,7 @@ export class App {
   cartPrice = signal(0);
   cartQuantity = signal(0);
 
+
   onAddToCart(item: { name: string; quantity: number }) {
     this.cartName.set(item.name);
     this.cartQuantity.set(item.quantity);

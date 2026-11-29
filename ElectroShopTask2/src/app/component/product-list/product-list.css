@@ -1,0 +1,31 @@
+.product-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.product-card {
+  width: 220px;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Order matters: later rules override earlier ones */
+.available-card {
+  border-color: green;
+}
+
+.unavailable-card {
+  border-color: gray;
+  background-color: #eee;
+}
+
+.discount-card {
+  box-shadow: 0 0 8px red;
+}
+
+.premium-card {
+  border-color: gold;
+  border-width: 4px;
+}
