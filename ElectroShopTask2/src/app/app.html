@@ -1,25 +1,4 @@
+<h1>ElectroShop - TASK5</h1>
+
+
 <app-navbar></app-navbar>
-<app-header></app-header>
-
-<app-product-list></app-product-list>
-<button (click)="showHeadphones()">Show Second Product</button>
-
-<!--Child-->
-<app-product-details 
-  [name]="productName()"
-  [newName]="15"
-  [description]="productDescription()"
-  [price]="productPrice()"
-  [isAvailable]="productAvailable()"
-  (addToCart)="onAddToCart($event)"
-/>
-
-
-
-<app-shopping-cart
-  [name]="cartName()"
-  [price]="cartPrice()"
-  [quantity]="cartQuantity()"
-/>
-
-<app-footer></app-footer>

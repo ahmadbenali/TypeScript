@@ -7,10 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './navbar.html',
 })
 export class Navbar {
-  selectedPage: string = 'Home';
-
- 
-  selectPage(pageName: string): void {
-    this.selectedPage = pageName;
-  }
+  
 }

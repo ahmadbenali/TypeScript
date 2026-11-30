@@ -1,9 +1,7 @@
 <nav class="navbar">
-  <button (click)="selectPage('Home')">Home</button>
-  <button (click)="selectPage('Products')">Products</button>
-  <button (click)="selectPage('About Us')">About Us</button>
-  <button (click)="selectPage('Contact Us')">Contact Us</button>
+      <a routerLink="/" routerLinkActive="active" >Home</a> |
+      <a routerLink="/products" routerLinkActive="active">Products</a> |
+      <a routerLink="/categories" routerLinkActive="active">Categories</a>
 </nav>
 
-<!-- Displaying selectedPage using Interpolation -->
-<h3>Selected Page: {{ selectedPage }}</h3>
+<router-outlet></router-outlet>

@@ -76,6 +76,7 @@
       @if (product.isAvailable) {
         <button (click)="buyNow(product.name)">Buy Now</button>
       }
+      <button (click)="open(product.id)">View Details</button>
     </div>
   }
 </div>

@@ -1,9 +1,12 @@
-<h3>ELECTROSHOP • PRODUCT DETAILS</h3>
-<h2>{{ name }}</h2>
-<p>{{ description }}</p>
-<p>Price: ${{ price }} | Status: {{ isAvailable ? 'Available' : 'Out of stock' }}</p>
+@if (product) {
+  <h2>{{ product.name }}</h2>
+  <img [src]="product.image" [alt]="product.name" width="300" />
+  <p>Price: {{ product.price }} JD</p>
+  <p>Category: {{ product.category }}</p>
+  <p>Status: {{ product.isAvailable ? 'Available' : 'Out of Stock' }}</p>
+  <p>Discount: {{ product.discount > 0 ? product.discount + '%' : 'No Discount' }}</p>
+} @else {
+  <p>Product not found.</p>
+}
 
-<button (click)="decrease()">−</button>
-<span>{{ quantity() }}</span>
-<button (click)="increase()">+</button>
-<button (click)="add()" [disabled]="!isAvailable">Add to Cart</button>
+<button routerLink="/products">Back to Products</button>

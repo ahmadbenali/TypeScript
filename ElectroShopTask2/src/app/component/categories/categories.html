@@ -1,0 +1,14 @@
+<h2>Categories</h2>
+
+@if (loading()) {
+  <p>Loading categories...</p>
+} @else {
+  <div class="category-container">
+    @for (category of categories(); track category.name) {
+      <div class="category-card">
+        <h3>{{ category.name }}</h3>
+        <p>{{ category.description }}</p>
+      </div>
+    }
+  </div>
+}

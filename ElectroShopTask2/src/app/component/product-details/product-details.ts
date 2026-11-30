@@ -1,4 +1,6 @@
-import { Component, signal ,  EventEmitter, Input, Output,input} from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { PRODUCTS } from '../../products';
 
 @Component({
   selector: 'app-product-details',
@@ -7,26 +9,8 @@ import { Component, signal ,  EventEmitter, Input, Output,input} from '@angular/
   templateUrl: './product-details.html',
 })
 export class ProductDetails {
- @Input() name = '';
+  private route = inject(ActivatedRoute);
+  private id = Number(this.route.snapshot.paramMap.get('id'));
 
- newName = input(0)
-  @Input() description = '';
-  @Input() price = 0;
-  @Input() isAvailable = true;
-
-  @Output() addToCart = new EventEmitter<{ name: string; quantity: number }>();
-
-  quantity = signal(1);
-
-  increase() {
-    this.quantity.update((q) => q + 1);
-  }
-
-  decrease() {
-    this.quantity.update((q) => (q > 1 ? q - 1 : 1));
-  }
-
-  add() {
-    this.addToCart.emit({ name: this.name, quantity: this.quantity() });
-  }
+  product = PRODUCTS.find((p) => p.id === this.id);
 }
