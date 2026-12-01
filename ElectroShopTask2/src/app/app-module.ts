@@ -1,5 +1,6 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Header } from './component/header/header';
@@ -11,6 +12,7 @@ import { ShoppingCart } from './component/shopping-cart/shopping-cart';
 import { Categories } from './component/categories/categories';
 import { Home } from './component/home/home';
 import { NotFound } from './component/not-found/not-found';
+import { AddProduct } from './component/add-product/add-product';
 
 @NgModule({
   declarations: [
@@ -24,8 +26,9 @@ import { NotFound } from './component/not-found/not-found';
     Categories,
     Home,
     NotFound,
+    AddProduct,
   ],
-  imports: [BrowserModule, AppRoutingModule],
+  imports: [BrowserModule, FormsModule, AppRoutingModule],
   providers: [provideBrowserGlobalErrorListeners()],
   bootstrap: [App],
 })

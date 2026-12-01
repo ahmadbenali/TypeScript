@@ -1,4 +1,18 @@
 <h2>ElctroShop</h2>
 
+<p>Available Products: {{ getAvailableProductsCount() }}</p>
+<p>Total Products: {{ getProductsCount() }}</p>
+
 <p>The amazing and best store to buy your Elctro Devices </p>
 
+<h3>Featured Products</h3>
+
+<ul>
+  @for (product of productlist.slice(0, 3); track product.id) {
+    <li>
+      <h4>{{ product.name }}</h4>
+      <img [src]="product.imageUrl" [alt]="product.name" width="200" />
+      <p>Price: {{ product.price }} JD</p>
+    </li>
+  }
+</ul>

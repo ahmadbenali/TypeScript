@@ -1,10 +1,10 @@
 @if (product) {
   <h2>{{ product.name }}</h2>
-  <img [src]="product.image" [alt]="product.name" width="300" />
+  <img [src]="product.imageUrl" [alt]="product.name" width="300" />
   <p>Price: {{ product.price }} JD</p>
   <p>Category: {{ product.category }}</p>
   <p>Status: {{ product.isAvailable ? 'Available' : 'Out of Stock' }}</p>
-  <p>Discount: {{ product.discount > 0 ? product.discount + '%' : 'No Discount' }}</p>
+  <p>Discount: {{ product.discountPercentage > 0 ? product.discountPercentage + '%' : 'No Discount' }}</p>
 } @else {
   <p>Product not found.</p>
 }

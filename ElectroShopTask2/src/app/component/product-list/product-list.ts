@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { PRODUCTS } from '../../products';
+//import { PRODUCTS } from '../../products';
+import { Product } from '../../model/product';
+import { Productservice } from '../../service/productservice';
 
 @Component({
   selector: 'app-product-list',
@@ -10,9 +12,15 @@ import { PRODUCTS } from '../../products';
 })
 export class ProductList {
 
-  constructor (private router: Router){}
+  constructor (private router: Router, private productService: Productservice){}
 
-  products = PRODUCTS;
+  products: Product[] = [];
+  ngOnInit() {
+    this.products = this.productService.getProducts();
+    this.productService.getProductsObservable().subscribe(products => {
+      this.products = products;
+    });
+  }
 
   // Change these values to test the @switch and @if blocks
   orderStatus: string = 'Pending';
@@ -24,5 +32,10 @@ export class ProductList {
 
   open(id: number) {
     this.router.navigate(['/products', id]);
+  }
+  
+  deleteProduct(id: number): void {
+    this.productService.deleteProduct(id);
+    this.products = this.productService.getProducts(); 
   }
 }
