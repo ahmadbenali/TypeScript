@@ -1,10 +1,17 @@
 @if (product) {
-  <h2>{{ product.name }}</h2>
+  <h2>{{ product.name | titlecase }}</h2>
   <img [src]="product.imageUrl" [alt]="product.name" width="300" />
-  <p>Price: {{ product.price }} JD</p>
+  <p>{{ product.description | slice:0:100 }}</p>
   <p>Category: {{ product.category }}</p>
-  <p>Status: {{ product.isAvailable ? 'Available' : 'Out of Stock' }}</p>
-  <p>Discount: {{ product.discountPercentage > 0 ? product.discountPercentage + '%' : 'No Discount' }}</p>
+  <p>Original Price: {{ product.price | currency:'JOD' }}</p>
+  <p>Price (number): {{ product.price | number:'1.2-2' }}</p>
+  <p>Discount: {{ product.discountPercentage / 100 | percent }}</p>
+  <p>Final Price: {{ productService.getFinalPrice(product) | currency:'JOD' }}</p>
+  @if (product.isAvailable) {
+    <p>Status: Available</p>
+  } @else {
+    <p>Status: Out of Stock</p>
+  }
 } @else {
   <p>Product not found.</p>
 }

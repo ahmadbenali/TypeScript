@@ -1,37 +1,3 @@
-<h2>Product Categories</h2>
-<ul>
-  <li>All Products</li>
-  <li>Electronics</li>
-  <li>Accessories</li>
-</ul>
-
-@if (selectedCategory === 'All Products') {
-  <p>Showing all our products.</p>
-} @else if (selectedCategory === 'Electronics') {
-  <p>Discover the latest electronics.</p>
-} @else if (selectedCategory === 'Accessories') {
-  <p>Find accessories for your devices.</p>
-}
-
-<h2>Order Status</h2>
-@switch (orderStatus) {
-  @case ('Pending') {
-    <p>Your order is waiting for confirmation.</p>
-  }
-  @case ('Processing') {
-    <p>Your order is being prepared.</p>
-  }
-  @case ('Shipped') {
-    <p>Your order has been shipped.</p>
-  }
-  @case ('Delivered') {
-    <p>Your order has been delivered.</p>
-  }
-  @default {
-    <p>Unknown Order Status.</p>
-  }
-}
-
 <h2>Product List</h2>
 <div class="product-container">
   @for (product of products; track product.id) {
@@ -46,15 +12,16 @@
       [ngStyle]="{ opacity: product.isAvailable ? 1 : 0.5 }"
     >
       <img [src]="product.imageUrl" [alt]="product.name" width="200" />
-      <h3>{{ product.name }}</h3>
-      <p>Category: {{ product.category }}</p>
+      <h3>{{ product.name | uppercase }}</h3>
+      <p>{{ product.description | slice:0:60 }}...</p>
+      <p>Category: {{ product.category | titlecase }}</p>
       <p
         [ngStyle]="{
           color: product.discountPercentage > 0 ? 'red' : 'black',
           'font-size': product.price > 500 ? '24px' : '16px'
         }"
       >
-        Price: {{ product.price }} JD
+        Price: {{ product.price | currency:'JOD' }} ({{ product.price | number:'1.2-2' }})
       </p>
 
       @if (product.isAvailable) {
@@ -64,7 +31,11 @@
       }
 
       @if (product.discountPercentage > 0) {
-        <p>Special Offer ({{ product.discountPercentage }}%)</p>
+        <p class="offer-label" [ngClass]="{
+          'offer-high': product.discountPercentage >= 20,
+          'offer-mid': product.discountPercentage >= 10 && product.discountPercentage < 20,
+          'offer-low': product.discountPercentage < 10
+        }">Special Offer ({{ product.discountPercentage / 100 | percent }})</p>
       } @else {
         <p>No Discount</p>
       }

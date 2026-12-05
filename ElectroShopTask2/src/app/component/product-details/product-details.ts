@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { PRODUCTS } from '../../products';
 import { Productservice } from '../../service/productservice';
 
 @Component({
@@ -10,15 +9,10 @@ import { Productservice } from '../../service/productservice';
   templateUrl: './product-details.html',
 })
 export class ProductDetails {
-  //In class field initializer
-
   private route = inject(ActivatedRoute);
-  private productService = inject(Productservice);
-
-
-  products = this.productService.getProducts();
+  productService = inject(Productservice);
 
   private id = Number(this.route.snapshot.paramMap.get('id'));
 
-  product = this.products.find((p) => p.id === this.id);
+  product = this.productService.getProductById(this.id);
 }

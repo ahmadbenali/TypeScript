@@ -12,6 +12,7 @@ import { ShoppingCart } from './component/shopping-cart/shopping-cart';
 import { Categories } from './component/categories/categories';
 import { Home } from './component/home/home';
 import { NotFound } from './component/not-found/not-found';
+import { SpecialOffers } from './component/special-offers/special-offers';
 import { AddProduct } from './component/add-product/add-product';
 
 @NgModule({
@@ -27,6 +28,7 @@ import { AddProduct } from './component/add-product/add-product';
     Home,
     NotFound,
     AddProduct,
+    SpecialOffers,
   ],
   imports: [BrowserModule, FormsModule, AppRoutingModule],
   providers: [provideBrowserGlobalErrorListeners()],

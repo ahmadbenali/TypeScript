@@ -29,3 +29,7 @@
   border-color: gold;
   border-width: 4px;
 }
+
+.offer-high { color: #fff; background: #d32f2f; }
+.offer-mid { color: #fff; background: #f57c00; }
+.offer-low { color: #000; background: #fbc02d; }

@@ -1,18 +1,22 @@
-<h2>ElctroShop</h2>
+<h1>ElectroShop</h1>
 
-<p>Available Products: {{ getAvailableProductsCount() }}</p>
-<p>Total Products: {{ getProductsCount() }}</p>
-
-<p>The amazing and best store to buy your Elctro Devices </p>
+<h2>{{'welcome to electroshop' | titlecase }}</h2>
+<p>The amazing and best store to buy your electro devices.</p>
 
 <h3>Featured Products</h3>
-
-<ul>
-  @for (product of productlist.slice(0, 3); track product.id) {
-    <li>
+<div class="product-container">
+  @for (product of productlist | slice:0:4; track product.id) {
+    <div class="product-card">
       <h4>{{ product.name }}</h4>
       <img [src]="product.imageUrl" [alt]="product.name" width="200" />
-      <p>Price: {{ product.price }} JD</p>
-    </li>
+      <p>Price: {{ product.price | currency:'JOD' }}</p>
+      <p>Discount: {{ product.discountPercentage / 100 | percent }}</p>
+      <button [routerLink]="['/products', product.id]">View Details</button>
+    </div>
   }
-</ul>
+</div>
+
+<h3>Shopping Statistics</h3>
+<p>Total Products: {{ getProductsCount() }}</p>
+<p>Available Products: {{ getAvailableProductsCount() }}</p>
+<p>Discounted Products: {{ getDiscountedProductsCount() }}</p>

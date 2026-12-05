@@ -1,0 +1,18 @@
+<h2>Special Offers</h2>
+
+@if (offers.length === 0) {
+  <p>No special offers right now.</p>
+} @else {
+  <div class="product-container">
+    @for (product of offers | slice:0:6; track product.id) {
+      <div class="product-card">
+        <img [src]="product.imageUrl" [alt]="product.name" width="200" />
+        <h3>{{ product.name }}</h3>
+        <p>Price: {{ product.price | currency:'JOD' }}</p>
+        <p>Discount: {{ product.discountPercentage / 100 | percent }}</p>
+        <p>Final Price: {{ productService.getFinalPrice(product) | currency:'JOD' }}</p>
+        <button [routerLink]="['/products', product.id]">View Details</button>
+      </div>
+    }
+  </div>
+}

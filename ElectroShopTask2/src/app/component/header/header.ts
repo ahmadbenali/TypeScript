@@ -4,7 +4,14 @@ import { Component } from '@angular/core';
   selector: 'app-header',
   standalone: false,
   styleUrl: './header.css',
-  templateUrl: './header.html',
+  //templateUrl: './header.html'
+  template: `
+  <div class="header">
+    <h1>{{name}}</h1>
+    <p>{{welcome}}</p>
+    <p>{{log}}</p>
+  </div>
+  `
 })
 export class Header {
  

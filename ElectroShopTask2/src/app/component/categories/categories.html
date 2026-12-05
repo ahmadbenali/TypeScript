@@ -1,14 +1,32 @@
 <h2>Categories</h2>
 
-@if (loading()) {
-  <p>Loading categories...</p>
-} @else {
-  <div class="category-container">
-    @for (category of categories(); track category.name) {
-      <div class="category-card">
-        <h3>{{ category.name }}</h3>
-        <p>{{ category.description }}</p>
-      </div>
-    }
-  </div>
+<div class="category-container">
+  @for (category of categories; track category) {
+    <div class="category-card" [ngClass]="{ selected: category === selected() }" (click)="selected.set(category)">
+      <h3>{{ category | titlecase }}</h3>
+      <p>{{ count(category) }} products</p>
+    </div>
+  }
+</div>
+
+@switch (selected()) {
+  @case ('Laptops') { <p>Explore our latest electronic devices.</p> }
+  @case ('Smartphones') { <p>Explore our latest electronic devices.</p> }
+  @case ('Gaming') { <p>Discover gaming products.</p> }
+  @case ('Accessories') { <p>Find accessories for your devices.</p> }
+  @case ('Home Appliances') { <p>Explore home appliances.</p> }
+  @default { <p>Select a category.</p> }
 }
+
+<div class="product-container">
+  @for (product of productsOf(selected()); track product.id) {
+    <div class="product-card">
+      <img [src]="product.imageUrl" [alt]="product.name" width="150" />
+      <h4>{{ product.name }}</h4>
+      <p>{{ product.price | currency:'JOD' }}</p>
+      <button [routerLink]="['/products', product.id]">View Details</button>
+    </div>
+  } @empty {
+    <p>No products available in this category.</p>
+  }
+</div>

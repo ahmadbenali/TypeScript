@@ -1,4 +1,5 @@
-import { Component , signal} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Productservice } from '../../service/productservice';
 
 @Component({
   selector: 'app-categories',
@@ -7,17 +8,16 @@ import { Component , signal} from '@angular/core';
   templateUrl: './categories.html',
 })
 export class Categories {
-  loading = signal(true);
-  categories = signal<{ name: string; description: string }[]>([]);
+  private productService = inject(Productservice);
 
-  ngOnInit() {
-    
-    setTimeout(() => {
-      this.categories.set([
-        { name: 'Electronics', description: 'Discover the latest electronics.' },
-        { name: 'Accessories', description: 'Find accessories for your devices.' },
-      ]);
-      this.loading.set(false);
-    }, 1000);
+  categories = this.productService.getCategories();
+  selected = signal(this.categories[0] ?? '');
+
+  count(category: string) {
+    return this.productService.getProducts().filter(p => p.category === category).length;
+  }
+
+  productsOf(category: string) {
+    return this.productService.getProducts().filter(p => p.category === category);
   }
 }

@@ -20,5 +20,7 @@ export class Home {
   getProductsCount(): number {
     return this.productService.getProductsCount();
   }
-  
+  getDiscountedProductsCount(): number {
+    return this.productService.getDiscountedProductsCount();
+  }
 }
