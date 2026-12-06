@@ -1,54 +1,38 @@
-<h2>Product List</h2>
-<div class="product-container">
-  @for (product of products; track product.id) {
-    <div
-      class="product-card"
-      [ngClass]="{
-        'discount-card': product.discountPercentage > 0,
-        'available-card': product.isAvailable,
-        'unavailable-card': !product.isAvailable,
-        'premium-card': product.price > 500
-      }"
-      [ngStyle]="{ opacity: product.isAvailable ? 1 : 0.5 }"
-    >
-      <img [src]="product.imageUrl" [alt]="product.name" width="200" />
-      <h3>{{ product.name | uppercase }}</h3>
-      <p>{{ product.description | slice:0:60 }}...</p>
-      <p>Category: {{ product.category | titlecase }}</p>
-      <p
-        [ngStyle]="{
-          color: product.discountPercentage > 0 ? 'red' : 'black',
-          'font-size': product.price > 500 ? '24px' : '16px'
+<h2>Electronics Products</h2>
+@if (products.error()) {
+  <p role="alert">Could not load products. <button (click)="products.reload()">Retry</button></p>
+} @else if (products.hasValue()) {
+  <div class="product-container">
+    @for (product of products.value(); track product.id) {
+      <div
+        class="product-card"
+        [ngClass]="{
+          'discount-card': product.discountPercentage > 0,
+          'available-card': product.stock > 0,
+          'unavailable-card': product.stock === 0,
+          'premium-card': product.price > 500
         }"
       >
-        Price: {{ product.price | currency:'JOD' }} ({{ product.price | number:'1.2-2' }})
-      </p>
+        <img [src]="product.thumbnail" [alt]="product.title" width="200" />
+        <h3>{{ product.title }}</h3>
+        <p>Category: {{ product.category | titlecase }}</p>
+        <p>Brand: {{ product.brand || 'N/A' }}</p>
+        <p>Rating: {{ product.rating | number:'1.1-2' }} / 5</p>
+        <p>Price: {{ product.price | currency }}</p>
 
-      @if (product.isAvailable) {
-        <p>Available</p>
-      } @else {
-        <p>Out of Stock</p>
-      }
+        @if (product.discountPercentage > 0) {
+          <p class="offer-label" [ngClass]="{
+            'offer-high': product.discountPercentage >= 15,
+            'offer-mid': product.discountPercentage >= 10 && product.discountPercentage < 15,
+            'offer-low': product.discountPercentage < 10
+          }">Discount: {{ product.discountPercentage / 100 | percent:'1.0-2' }}</p>
+        }
 
-      @if (product.discountPercentage > 0) {
-        <p class="offer-label" [ngClass]="{
-          'offer-high': product.discountPercentage >= 20,
-          'offer-mid': product.discountPercentage >= 10 && product.discountPercentage < 20,
-          'offer-low': product.discountPercentage < 10
-        }">Special Offer ({{ product.discountPercentage / 100 | percent }})</p>
-      } @else {
-        <p>No Discount</p>
-      }
-
-      @if (product.price > 500) {
-        <p><strong>Premium Product</strong></p>
-      }
-
-      @if (product.isAvailable) {
-        <button (click)="buyNow(product.name)">Buy Now</button>
-      }
-      <button (click)="open(product.id)">View Details</button>
-      <button (click)="deleteProduct(product.id)">Delete</button>
-    </div>
-  }
-</div>
+        <button (click)="cart.add(product)" [disabled]="product.stock === 0">Add to Cart</button>
+        <button [routerLink]="['/products', product.id]">View Details</button>
+      </div>
+    }
+  </div>
+} @else {
+  <p>Loading...</p>
+}

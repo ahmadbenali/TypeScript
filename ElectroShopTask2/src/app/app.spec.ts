@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { App } from './app';
+import { Navbar } from './component/navbar/navbar';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -9,7 +10,8 @@ describe('App', () => {
         RouterModule.forRoot([])
       ],
       declarations: [
-        App
+        App,
+        Navbar
       ],
     })
       .compileComponents();
@@ -25,6 +27,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, ElectroShopTask2');
+    expect(compiled.querySelector('h1')?.textContent).toContain('ElectroShop - TASK8');
   });
 });

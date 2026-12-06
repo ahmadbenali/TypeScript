@@ -1,4 +1,5 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing-module';
@@ -13,7 +14,8 @@ import { Categories } from './component/categories/categories';
 import { Home } from './component/home/home';
 import { NotFound } from './component/not-found/not-found';
 import { SpecialOffers } from './component/special-offers/special-offers';
-import { AddProduct } from './component/add-product/add-product';
+import { Checkout } from './component/checkout/checkout';
+import { OrderConfirmation } from './component/order-confirmation/order-confirmation';
 
 @NgModule({
   declarations: [
@@ -27,11 +29,12 @@ import { AddProduct } from './component/add-product/add-product';
     Categories,
     Home,
     NotFound,
-    AddProduct,
     SpecialOffers,
+    Checkout,
+    OrderConfirmation,
   ],
   imports: [BrowserModule, FormsModule, AppRoutingModule],
-  providers: [provideBrowserGlobalErrorListeners()],
+  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
   bootstrap: [App],
 })
 export class AppModule {}

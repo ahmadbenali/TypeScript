@@ -6,7 +6,9 @@ import { Categories } from './component/categories/categories';
 import { Home } from './component/home/home';
 import { NotFound } from './component/not-found/not-found';
 import { SpecialOffers } from './component/special-offers/special-offers';
-import { AddProduct } from './component/add-product/add-product';
+import { ShoppingCart } from './component/shopping-cart/shopping-cart';
+import { Checkout } from './component/checkout/checkout';
+import { OrderConfirmation } from './component/order-confirmation/order-confirmation';
 
 const routes: Routes = [
 
@@ -15,7 +17,9 @@ const routes: Routes = [
    { path: 'products/:id',         component: ProductDetails },
    { path: 'categories',           component: Categories}, //
    { path: 'special-offers',       component: SpecialOffers },
-   { path: 'add-product',          component: AddProduct },
+   { path: 'cart',                 component: ShoppingCart },
+   { path: 'checkout',             component: Checkout },
+   { path: 'order-confirmation',   component: OrderConfirmation },
    { path: '**',                   component: NotFound },
 
 ];

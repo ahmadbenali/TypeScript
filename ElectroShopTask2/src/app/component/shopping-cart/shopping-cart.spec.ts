@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ShoppingCart } from './shopping-cart';
 
@@ -8,6 +10,7 @@ describe('ShoppingCart', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ShoppingCart],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ShoppingCart);

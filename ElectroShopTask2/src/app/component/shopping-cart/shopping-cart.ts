@@ -1,4 +1,6 @@
-import { Component , Input} from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Cartservice } from '../../service/cartservice';
+import { Productservice } from '../../service/productservice';
 
 @Component({
   selector: 'app-shopping-cart',
@@ -7,11 +9,6 @@ import { Component , Input} from '@angular/core';
   templateUrl: './shopping-cart.html',
 })
 export class ShoppingCart {
-  @Input() name = '';
-  @Input() price = 0;
-  @Input() quantity = 0;
-
-  get total() {
-    return this.price * this.quantity;
-  }
+  cart = inject(Cartservice);
+  productService = inject(Productservice);
 }

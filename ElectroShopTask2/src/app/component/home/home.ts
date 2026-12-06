@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
-import { Productservice } from '../../service/productservice';
+import { Component, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { Product } from '../../model/product';
+import { Productservice } from '../../service/productservice';
 
 @Component({
   selector: 'app-home',
@@ -9,18 +10,15 @@ import { Product } from '../../model/product';
   templateUrl: './home.html',
 })
 export class Home {
-  productlist: Product[] = [];
-  constructor(private productService: Productservice) {
-    this.productlist = productService.getProducts();
+  private productService = inject(Productservice);
+
+  products = rxResource({ stream: () => this.productService.getProducts() });
+
+  availableCount(products: Product[]): number {
+    return products.filter((p) => p.stock > 0).length;
   }
 
-  getAvailableProductsCount(): number {
-    return this.productService.getAvailableProductsCount();
-  }
-  getProductsCount(): number {
-    return this.productService.getProductsCount();
-  }
-  getDiscountedProductsCount(): number {
-    return this.productService.getDiscountedProductsCount();
+  discountedCount(products: Product[]): number {
+    return products.filter((p) => p.discountPercentage > 0).length;
   }
 }

@@ -1,0 +1,15 @@
+@if (order(); as o) {
+  <h2>Order placed successfully!</h2>
+  <p>Order ID: {{ o.id }}</p>
+  <p>Customer: {{ o.customer.name }}</p>
+  <p>Delivery Address: {{ o.customer.address }}</p>
+  <ul>
+    @for (item of o.items; track item.product.id) {
+      <li>{{ item.product.title }} x {{ item.quantity }}</li>
+    }
+  </ul>
+  <p><strong>Total Amount: {{ o.total | currency }}</strong></p>
+} @else {
+  <p>No order yet.</p>
+}
+<button routerLink="/">Back to Home</button>

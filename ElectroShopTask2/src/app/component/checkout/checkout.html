@@ -1,0 +1,27 @@
+<h2>Checkout</h2>
+
+@if (cart.items().length) {
+  <h3>Selected Products</h3>
+  <ul>
+    @for (item of cart.items(); track item.product.id) {
+      <li>{{ item.product.title }} x {{ item.quantity }} = {{ cart.subtotal(item) | currency }}</li>
+    }
+  </ul>
+  <p><strong>Total Price: {{ cart.total() | currency }}</strong></p>
+
+  <form #form="ngForm" (ngSubmit)="placeOrder()">
+    <p><label>Customer Name <input name="name" [(ngModel)]="customer.name" required pattern=".*\S.*"></label></p>
+    <p><label>Email <input name="email" type="email" [(ngModel)]="customer.email" required email></label></p>
+    <p><label>Phone Number <input name="phone" type="tel" [(ngModel)]="customer.phone" required pattern="\+?[0-9 ]{7,15}"></label></p>
+    <p><label>Delivery Address <textarea name="address" [(ngModel)]="customer.address" required pattern="[\s\S]*\S[\s\S]*"></textarea></label></p>
+    <button type="submit" [disabled]="form.invalid || sending()">
+      {{ sending() ? 'Sending...' : 'Confirm Order' }}
+    </button>
+  </form>
+
+  @if (failed()) {
+    <p role="alert">Order failed. Please try again.</p>
+  }
+} @else {
+  <p>Your cart is empty. <a routerLink="/products">Browse products</a></p>
+}

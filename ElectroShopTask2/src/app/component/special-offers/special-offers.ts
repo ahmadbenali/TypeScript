@@ -1,4 +1,6 @@
 import { Component, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { Productservice } from '../../service/productservice';
 
 @Component({
@@ -9,5 +11,11 @@ import { Productservice } from '../../service/productservice';
 })
 export class SpecialOffers {
   productService = inject(Productservice);
-  offers = this.productService.getDiscountedProducts();
+
+  offers = rxResource({
+    stream: () =>
+      this.productService
+        .getProducts()
+        .pipe(map((products) => products.filter((p) => p.discountPercentage > 0))),
+  });
 }

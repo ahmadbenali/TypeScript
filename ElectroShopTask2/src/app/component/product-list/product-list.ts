@@ -1,7 +1,6 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-//import { PRODUCTS } from '../../products';
-import { Product } from '../../model/product';
+import { Component, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { Cartservice } from '../../service/cartservice';
 import { Productservice } from '../../service/productservice';
 
 @Component({
@@ -11,31 +10,8 @@ import { Productservice } from '../../service/productservice';
   templateUrl: './product-list.html',
 })
 export class ProductList {
+  private productService = inject(Productservice);
+  cart = inject(Cartservice);
 
-  constructor (private router: Router, private productService: Productservice){}
-
-  products: Product[] = [];
-  ngOnInit() {
-    this.products = this.productService.getProducts();
-    this.productService.getProductsObservable().subscribe(products => {
-      this.products = products;
-    });
-  }
-
-  // Change these values to test the @switch and @if blocks
-  orderStatus: string = 'Pending';
-  selectedCategory: string = 'All Products';
-
-  buyNow(productName: string): void {
-    alert('You clicked Buy Now for: ' + productName);
-  }
-
-  open(id: number) {
-    this.router.navigate(['/products', id]);
-  }
-  
-  deleteProduct(id: number): void {
-    this.productService.deleteProduct(id);
-    this.products = this.productService.getProducts(); 
-  }
+  products = rxResource({ stream: () => this.productService.getProducts() });
 }

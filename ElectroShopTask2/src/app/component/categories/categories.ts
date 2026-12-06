@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { Productservice } from '../../service/productservice';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { CATEGORIES, Productservice } from '../../service/productservice';
 
 @Component({
   selector: 'app-categories',
@@ -10,14 +11,11 @@ import { Productservice } from '../../service/productservice';
 export class Categories {
   private productService = inject(Productservice);
 
-  categories = this.productService.getCategories();
-  selected = signal(this.categories[0] ?? '');
+  categories = CATEGORIES;
+  selected = signal(CATEGORIES[0]);
 
-  count(category: string) {
-    return this.productService.getProducts().filter(p => p.category === category).length;
-  }
-
-  productsOf(category: string) {
-    return this.productService.getProducts().filter(p => p.category === category);
-  }
+  products = rxResource({
+    params: () => this.selected(),
+    stream: ({ params }) => this.productService.getProductsByCategory(params),
+  });
 }
