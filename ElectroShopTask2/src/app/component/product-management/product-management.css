@@ -1,0 +1,16 @@
+/* Sticky so the result stays visible after deleting a row far down the table */
+.status {
+  position: sticky;
+  top: 0;
+  background: #fff;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+}

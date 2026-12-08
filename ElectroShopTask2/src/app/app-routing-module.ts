@@ -9,6 +9,7 @@ import { SpecialOffers } from './component/special-offers/special-offers';
 import { ShoppingCart } from './component/shopping-cart/shopping-cart';
 import { Checkout } from './component/checkout/checkout';
 import { OrderConfirmation } from './component/order-confirmation/order-confirmation';
+import { ProductManagement } from './component/product-management/product-management';
 
 const routes: Routes = [
 
@@ -20,6 +21,7 @@ const routes: Routes = [
    { path: 'cart',                 component: ShoppingCart },
    { path: 'checkout',             component: Checkout },
    { path: 'order-confirmation',   component: OrderConfirmation },
+   { path: 'product-management',   component: ProductManagement },
    { path: '**',                   component: NotFound },
 
 ];

@@ -1,0 +1,67 @@
+<h2>Product Management</h2>
+
+<div class="status">
+  @if (message()) {
+    <p role="status">{{ message() }}</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+</div>
+
+@if (updated(); as product) {
+  <h3>Updated Product</h3>
+  <img [src]="product.thumbnail" [alt]="product.title" width="100" />
+  <p><strong>{{ product.title }}</strong> (ID {{ product.id }})</p>
+  <p>{{ product.description }}</p>
+  <p>
+    Brand: {{ product.brand || 'N/A' }} | Category: {{ product.category }} |
+    Price: {{ product.price | currency }} | Discount: {{ product.discountPercentage }}% |
+    Stock: {{ product.stock }}
+  </p>
+}
+
+@if (editing(); as product) {
+  <h3>Update Product #{{ product.id }}</h3>
+  <form #form="ngForm" (ngSubmit)="update()">
+    <p><label>Product Name <input name="title" [(ngModel)]="product.title" required pattern=".*\S.*"></label></p>
+    <p><label>Description <textarea name="description" [(ngModel)]="product.description" required></textarea></label></p>
+    <p><label>Price <input name="price" type="number" step="any" min="0" [(ngModel)]="product.price" required></label></p>
+    <p><label>Brand <input name="brand" [(ngModel)]="product.brand"></label></p>
+    <p><label>Category <input name="category" [(ngModel)]="product.category" required pattern=".*\S.*"></label></p>
+    <p><label>Stock Quantity <input name="stock" type="number" min="0" [(ngModel)]="product.stock" required></label></p>
+    <p><label>Discount Percentage <input name="discountPercentage" type="number" step="any" min="0" max="100" [(ngModel)]="product.discountPercentage" required></label></p>
+    <p><label>Product Image <input name="thumbnail" [(ngModel)]="product.thumbnail" required></label></p>
+    <button type="submit" [disabled]="form.invalid || busy()">Update Product</button>
+    <button type="button" (click)="editing.set(null)" [disabled]="busy()">Cancel</button>
+  </form>
+} @else if (products.error()) {
+  <p role="alert">Could not load products. <button (click)="products.reload()">Retry</button></p>
+} @else if (products.hasValue()) {
+  <table>
+    <thead>
+      <tr>
+        <th>Image</th><th>ID</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products.value(); track product.id) {
+        <tr>
+          <td><img [src]="product.thumbnail" [alt]="product.title" width="60" /></td>
+          <td>{{ product.id }}</td>
+          <td>{{ product.title }}</td>
+          <td>{{ product.brand || 'N/A' }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td>{{ product.stock }}</td>
+          <td>
+            <button (click)="edit(product.id)" [disabled]="busy()">Edit Product</button>
+            <button (click)="delete(product)" [disabled]="busy()">Delete Product</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p>Loading...</p>
+}

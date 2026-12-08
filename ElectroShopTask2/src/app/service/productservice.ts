@@ -28,6 +28,14 @@ export class Productservice {
       .pipe(map((r) => r.products));
   }
 
+  updateProduct(id: number, changes: Partial<Product>): Observable<Product> {
+    return this.http.put<Product>(`${API}/${id}`, changes);
+  }
+
+  deleteProduct(id: number): Observable<Product> {
+    return this.http.delete<Product>(`${API}/${id}`);
+  }
+
   getFinalPrice(p: Product): number {
     return Math.round(p.price * (100 - p.discountPercentage)) / 100;
   }

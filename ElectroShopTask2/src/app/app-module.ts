@@ -16,6 +16,7 @@ import { NotFound } from './component/not-found/not-found';
 import { SpecialOffers } from './component/special-offers/special-offers';
 import { Checkout } from './component/checkout/checkout';
 import { OrderConfirmation } from './component/order-confirmation/order-confirmation';
+import { ProductManagement } from './component/product-management/product-management';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { OrderConfirmation } from './component/order-confirmation/order-confirma
     SpecialOffers,
     Checkout,
     OrderConfirmation,
+    ProductManagement,
   ],
   imports: [BrowserModule, FormsModule, AppRoutingModule],
   providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
